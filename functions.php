@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('QUADRO_VERSION', '1.1.1');
+define('QUADRO_VERSION', '1.1.2');
 
 /**
  * Theme Setup

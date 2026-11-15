@@ -17,8 +17,8 @@ $tech_stack      = quadro_get_project_tech_array($project_id);
 $category        = quadro_get_project_category($project_id);
 $live_demo       = get_post_meta($project_id, '_project_live_demo', true);
 $github_url      = get_post_meta($project_id, '_project_github_url', true);
-if (empty($github_url) || strpos($github_url, 'wordpress-portfolio') !== false || strpos($github_url, 'occmansilaomikechristopher') !== false || strpos($github_url, 'github.com') !== false) {
-    $github_url = 'https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio/blob/main/README.md';
+if (empty($github_url) || strpos($github_url, 'wordpress-portfolio') !== false || strpos($github_url, 'occmansilaomikechristopher') !== false || strpos($github_url, 'github.com') !== false || strpos($github_url, 'gist.github.com') !== false) {
+    $github_url = 'https://gist.github.com/occmansilaomikechristopher-byte/69e3479a4207af388d832e500f1ca7c8';
 }
 $client          = get_post_meta($project_id, '_project_client', true);
 $year            = get_post_meta($project_id, '_project_year', true);

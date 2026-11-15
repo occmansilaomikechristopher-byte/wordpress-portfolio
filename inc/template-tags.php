@@ -55,8 +55,8 @@ function quadro_get_member_socials($post_id = 0) {
         $portfolio = '';
     }
 
-    // Always direct GitHub profile links to the official project README.md
-    $github = 'https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio/blob/main/README.md';
+    // Always direct GitHub profile links to the official project Gist (README documentation)
+    $github = 'https://gist.github.com/occmansilaomikechristopher-byte/69e3479a4207af388d832e500f1ca7c8';
 
     // Default email to Gmail
     if (empty($email) || strpos($email, '@quadro-dev.com') !== false) {

@@ -59,7 +59,7 @@ function quadro_render_seeder_page() {
  * Executes automatically when any WordPress page loads to ensure roles, bios, and links are updated.
  */
 function quadro_auto_sync_roles_and_bios() {
-    $current_version = '2026.11.15.v10';
+    $current_version = '2026.11.15.v11';
     if (get_option('quadro_data_sync_version') !== $current_version || isset($_GET['force_quadro_sync'])) {
         quadro_execute_demo_seeder();
         update_option('quadro_data_sync_version', $current_version);
@@ -71,7 +71,7 @@ add_action('init', 'quadro_auto_sync_roles_and_bios');
  * Execute Seeding and Synchronization Logic
  */
 function quadro_execute_demo_seeder() {
-    $official_github = 'https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio/blob/main/README.md';
+    $official_github = 'https://gist.github.com/occmansilaomikechristopher-byte/69e3479a4207af388d832e500f1ca7c8';
 
     // 1. Seed & Sync 4 Team Members (4th-Year College BSIT Roles)
     $members_data = array(
