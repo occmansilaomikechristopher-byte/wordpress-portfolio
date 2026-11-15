@@ -71,7 +71,7 @@ $members = get_posts(array(
                     </div>
                     <div class="contact-info-content">
                         <h4><?php _e('Open Source Repositories', 'quadro'); ?></h4>
-                        <p><a href="https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio" target="_blank" rel="noopener noreferrer">github.com/occmansilaomikechristopher-byte</a></p>
+                        <p><a href="https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md (Documentation)</a></p>
                     </div>
                 </div>
             </div>

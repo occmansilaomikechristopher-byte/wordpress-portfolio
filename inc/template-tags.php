@@ -55,10 +55,8 @@ function quadro_get_member_socials($post_id = 0) {
         $portfolio = '';
     }
 
-    // Sanitize dummy github URLs that cause 404 Page Not Found on GitHub
-    if (empty($github) || strpos($github, 'member-') !== false || strpos($github, 'github.com/quadro-dev') !== false || strpos($github, 'github.com/username') !== false) {
-        $github = 'https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio';
-    }
+    // Always direct GitHub profile links to the official project README.md
+    $github = 'https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio/blob/main/README.md';
 
     // Default email to Gmail
     if (empty($email) || strpos($email, '@quadro-dev.com') !== false) {

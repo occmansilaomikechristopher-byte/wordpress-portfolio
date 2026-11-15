@@ -17,6 +17,9 @@ $tech_stack      = quadro_get_project_tech_array($project_id);
 $category        = quadro_get_project_category($project_id);
 $live_demo       = get_post_meta($project_id, '_project_live_demo', true);
 $github_url      = get_post_meta($project_id, '_project_github_url', true);
+if (empty($github_url) || strpos($github_url, 'wordpress-portfolio') !== false || strpos($github_url, 'occmansilaomikechristopher') !== false || strpos($github_url, 'github.com') !== false) {
+    $github_url = 'https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio/blob/main/README.md';
+}
 $client          = get_post_meta($project_id, '_project_client', true);
 $year            = get_post_meta($project_id, '_project_year', true);
 $assigned_member = get_post_meta($project_id, '_project_assigned_member', true);
