@@ -212,7 +212,11 @@ function quadro_save_member_meta($post_id) {
     foreach ($fields as $field_key => $sanitizer) {
         $post_key = substr($field_key, 1); // remove leading underscore
         if (isset($_POST[$post_key])) {
-            update_post_meta($post_id, $field_key, call_user_func($sanitizer, $_POST[$post_key]));
+            $sanitized_val = call_user_func($sanitizer, wp_unslash($_POST[$post_key]));
+            if ($field_key === '_member_email' && !empty($sanitized_val) && !is_email($sanitized_val)) {
+                continue;
+            }
+            update_post_meta($post_id, $field_key, $sanitized_val);
         } else {
             delete_post_meta($post_id, $field_key);
         }
@@ -245,7 +249,12 @@ function quadro_save_project_meta($post_id) {
     foreach ($fields as $field_key => $sanitizer) {
         $post_key = substr($field_key, 1);
         if (isset($_POST[$post_key])) {
-            update_post_meta($post_id, $field_key, call_user_func($sanitizer, $_POST[$post_key]));
+            $sanitized_val = call_user_func($sanitizer, wp_unslash($_POST[$post_key]));
+            if ($field_key === '_project_assigned_member' && empty($sanitized_val)) {
+                delete_post_meta($post_id, $field_key);
+            } else {
+                update_post_meta($post_id, $field_key, $sanitized_val);
+            }
         } else {
             delete_post_meta($post_id, $field_key);
         }

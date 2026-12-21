@@ -4,15 +4,17 @@
 document.addEventListener('DOMContentLoaded', function () {
   // 1. Sticky Header Scroll Effect
   const header = document.querySelector('.site-header');
-  function handleScroll() {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+  if (header) {
+    function handleScroll() {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
     }
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
   }
-  window.addEventListener('scroll', handleScroll);
-  handleScroll();
 
   // 2. Mobile Navigation Drawer
   const mobileToggle = document.querySelector('.mobile-toggle');
