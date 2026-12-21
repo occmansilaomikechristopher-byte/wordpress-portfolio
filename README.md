@@ -16,6 +16,14 @@ Developed and optimized for **LocalWP** (Local by Flywheel) development environm
 * **Official GitHub Repository:** [https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio](https://github.com/occmansilaomikechristopher-byte/wordpress-portfolio)
 * **Instant HTML Offline Preview:** Double-click **`preview.html`** in this folder to test responsiveness offline.
 
+## 📚 Project Documentation
+
+* [Installation Guide (LocalWP & XAMPP)](docs/installation.md)
+* [Project Architecture & Custom Post Types](docs/project-architecture.md)
+* [WordPress Admin User Guide](docs/user-guide.md)
+* [Troubleshooting Guide](docs/troubleshooting.md)
+* [Contributing Guidelines](CONTRIBUTING.md)
+
 ---
 
 ## 👥 The 4 Team Member Profiles (4th-Year BSIT College Students)
@@ -217,7 +225,10 @@ If running on XAMPP:
 
 ## 📄 License
 This theme is open-source software licensed under the [GNU General Public License v2 or later](http://www.gnu.org/licenses/gpl-2.0.html).
-#   p o r t f o l i o - d a t a - a n a l y z e  
- #   p o r t f o l i o - d a t a - a n a l y z e  
- #   p o r t f o l i o - d a t a - a n a l y z e  
+#   p o r t f o l i o - d a t a - a n a l y z e 
+ 
+ #   p o r t f o l i o - d a t a - a n a l y z e 
+ 
+ #   p o r t f o l i o - d a t a - a n a l y z e 
+ 
  
