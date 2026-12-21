@@ -64,6 +64,9 @@ $member_name = get_the_title();
                     <?php foreach (array_slice($skills, 0, 4) as $skill) : ?>
                         <span class="skill-tag"><?php echo esc_html($skill); ?></span>
                     <?php endforeach; ?>
+                    <?php if (count($skills) > 4) : ?>
+                        <span class="skill-tag skill-tag-more" title="<?php echo esc_attr(implode(', ', array_slice($skills, 4))); ?>">+<?php echo esc_html(count($skills) - 4); ?></span>
+                    <?php endif; ?>
                 </div>
             </div>
         <?php endif; ?>
