@@ -22,13 +22,13 @@ get_header();
     </div>
 
     <!-- Category Filter Bar -->
-    <div class="project-filter-bar">
-        <button type="button" class="filter-btn active" data-filter="all"><?php _e('All Projects', 'quadro'); ?></button>
-        <button type="button" class="filter-btn" data-filter="programming"><?php _e('Programming', 'quadro'); ?></button>
-        <button type="button" class="filter-btn" data-filter="data-analysis"><?php _e('Data Analysis', 'quadro'); ?></button>
-        <button type="button" class="filter-btn" data-filter="project-management"><?php _e('Project Management', 'quadro'); ?></button>
-        <button type="button" class="filter-btn" data-filter="technical-writing"><?php _e('Technical Writing', 'quadro'); ?></button>
-        <button type="button" class="filter-btn" data-filter="cloud-computing"><?php _e('Cloud Computing', 'quadro'); ?></button>
+    <div class="project-filter-bar" role="group" aria-label="<?php esc_attr_e('Filter projects by category', 'quadro'); ?>">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><?php _e('All Projects', 'quadro'); ?></button>
+        <button type="button" class="filter-btn" data-filter="programming" aria-pressed="false"><?php _e('Programming', 'quadro'); ?></button>
+        <button type="button" class="filter-btn" data-filter="data-analysis" aria-pressed="false"><?php _e('Data Analysis', 'quadro'); ?></button>
+        <button type="button" class="filter-btn" data-filter="project-management" aria-pressed="false"><?php _e('Project Management', 'quadro'); ?></button>
+        <button type="button" class="filter-btn" data-filter="technical-writing" aria-pressed="false"><?php _e('Technical Writing', 'quadro'); ?></button>
+        <button type="button" class="filter-btn" data-filter="cloud-computing" aria-pressed="false"><?php _e('Cloud Computing', 'quadro'); ?></button>
     </div>
 
     <?php

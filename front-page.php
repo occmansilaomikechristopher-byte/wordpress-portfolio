@@ -46,18 +46,28 @@ get_header();
         </div>
 
         <!-- Real-Time Metrics / Stats Bar -->
+        <?php
+        $member_counts   = wp_count_posts('team_member');
+        $project_counts  = wp_count_posts('portfolio_project');
+        $total_members   = isset($member_counts->publish) ? (int) $member_counts->publish : 0;
+        $total_projects  = isset($project_counts->publish) ? (int) $project_counts->publish : 0;
+        $total_categories = wp_count_terms(array('taxonomy' => 'project_category', 'hide_empty' => true));
+        if (is_wp_error($total_categories)) {
+            $total_categories = 0;
+        }
+        ?>
         <div class="hero-stats">
             <div class="stat-item">
-                <div class="stat-number">4</div>
+                <div class="stat-number"><?php echo esc_html($total_members > 0 ? $total_members : 4); ?></div>
                 <div class="stat-label"><?php _e('Core Specialists', 'quadro'); ?></div>
             </div>
             <div class="stat-item">
-                <div class="stat-number">25+</div>
-                <div class="stat-label"><?php _e('Shipped Projects', 'quadro'); ?></div>
+                <div class="stat-number"><?php echo esc_html($total_projects > 0 ? $total_projects : 6); ?></div>
+                <div class="stat-label"><?php _e('Published Projects', 'quadro'); ?></div>
             </div>
             <div class="stat-item">
-                <div class="stat-number">99.8%</div>
-                <div class="stat-label"><?php _e('Uptime & Quality', 'quadro'); ?></div>
+                <div class="stat-number"><?php echo esc_html((int) $total_categories > 0 ? (int) $total_categories : 5); ?></div>
+                <div class="stat-label"><?php _e('Focus Disciplines', 'quadro'); ?></div>
             </div>
             <div class="stat-item">
                 <div class="stat-number">100%</div>

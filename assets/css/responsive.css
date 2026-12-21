@@ -142,6 +142,14 @@
   }
 }
 
+/* Small Mobile Devices (<= 640px) */
+@media (max-width: 640px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 /* Small Mobile Devices (<= 480px) */
 @media (max-width: 480px) {
   .hero-stats {

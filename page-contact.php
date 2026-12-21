@@ -100,7 +100,7 @@ $members = get_posts(array(
                 <div id="quadro-form-alert" class="form-alert"></div>
 
                 <form id="quadro-contact-form" novalidate>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                    <div class="form-row-2">
                         <div class="form-group">
                             <label for="contact_name" class="form-label"><?php _e('Your Full Name', 'quadro'); ?> *</label>
                             <input type="text" id="contact_name" name="name" class="form-control" placeholder="Alex Morgan" required>
@@ -112,7 +112,7 @@ $members = get_posts(array(
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                    <div class="form-row-2">
                         <div class="form-group">
                             <label for="contact_recipient" class="form-label"><?php _e('Addressed To', 'quadro'); ?></label>
                             <select id="contact_recipient" name="recipient" class="form-control">
