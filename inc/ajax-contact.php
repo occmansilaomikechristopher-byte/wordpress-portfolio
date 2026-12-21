@@ -33,10 +33,32 @@ function quadro_handle_contact_submission() {
         ), 400);
     }
 
+    if (mb_strlen($name) > 100) {
+        wp_send_json_error(array(
+            'message' => __('Name must be 100 characters or fewer.', 'quadro')
+        ), 400);
+    }
+
     if (!is_email($email)) {
         wp_send_json_error(array(
             'message' => __('Please provide a valid email address.', 'quadro')
         ), 400);
+    }
+
+    if (mb_strlen($subject) > 150) {
+        wp_send_json_error(array(
+            'message' => __('Subject must be 150 characters or fewer.', 'quadro')
+        ), 400);
+    }
+
+    if (mb_strlen($message) < 10 || mb_strlen($message) > 3000) {
+        wp_send_json_error(array(
+            'message' => __('Message must be between 10 and 3,000 characters.', 'quadro')
+        ), 400);
+    }
+
+    if (empty($subject)) {
+        $subject = __('New Portfolio Contact Form Inquiry', 'quadro');
     }
 
     // 3. Determine Recipient Email
@@ -45,11 +67,14 @@ function quadro_handle_contact_submission() {
     $target_name = 'Entire Team';
 
     if ($recipient !== 'all' && is_numeric($recipient)) {
-        $member_email = get_post_meta((int)$recipient, '_member_email', true);
-        $member_title = get_the_title((int)$recipient);
-        if (!empty($member_email)) {
-            $to_email    = $member_email;
-            $target_name = $member_title;
+        $recipient_id = absint($recipient);
+        if (get_post_type($recipient_id) === 'team_member' && get_post_status($recipient_id) === 'publish') {
+            $member_email = get_post_meta($recipient_id, '_member_email', true);
+            $member_title = get_the_title($recipient_id);
+            if (!empty($member_email) && is_email($member_email)) {
+                $to_email    = $member_email;
+                $target_name = $member_title;
+            }
         }
     }
 
@@ -122,15 +147,17 @@ add_action('admin_menu', 'quadro_add_contact_messages_menu');
  */
 function quadro_render_contact_messages_page() {
     // Handle Delete Single Message
-    if (isset($_GET['action']) && $_GET['action'] === 'delete' && isset($_GET['msg_id']) && check_admin_referer('delete_msg_' . $_GET['msg_id'])) {
-        $msg_id = sanitize_text_field($_GET['msg_id']);
-        $messages = get_option('quadro_contact_messages', array());
-        if (is_array($messages)) {
-            $messages = array_filter($messages, function($item) use ($msg_id) {
-                return isset($item['id']) && $item['id'] !== $msg_id;
-            });
-            update_option('quadro_contact_messages', array_values($messages));
-            echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Message deleted successfully.', 'quadro') . '</p></div>';
+    if (isset($_GET['action']) && $_GET['action'] === 'delete' && isset($_GET['msg_id'])) {
+        $msg_id = sanitize_text_field(wp_unslash($_GET['msg_id']));
+        if (check_admin_referer('delete_msg_' . $msg_id)) {
+            $messages = get_option('quadro_contact_messages', array());
+            if (is_array($messages)) {
+                $messages = array_filter($messages, function($item) use ($msg_id) {
+                    return isset($item['id']) && $item['id'] !== $msg_id;
+                });
+                update_option('quadro_contact_messages', array_values($messages));
+                echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Message deleted successfully.', 'quadro') . '</p></div>';
+            }
         }
     }
 
